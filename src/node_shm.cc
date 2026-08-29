@@ -705,7 +705,7 @@ namespace node_shm {
 		#if NODE_MODULE_VERSION < NODE_16_0_MODULE_VERSION
 		node::AtExit(AtNodeExit);
 		#else
-		node::AddEnvironmentCleanupHook(target->GetIsolate(), AtNodeExit, nullptr);
+		node::AddEnvironmentCleanupHook(Isolate::GetCurrent(), AtNodeExit, nullptr);
 		#endif
 	}
 
